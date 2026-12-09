@@ -1,0 +1,17 @@
+{
+  "name": "multi-screen-control",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LAN multi-screen control platform: MediaMTX, control/config service, Android tablet/TV apps",
+  "workspaces": [
+    "server",
+    "admin"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:admin": "npm run dev -w admin",
+    "build": "npm run build -w server && npm run build -w admin",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w admin"
+  }
+}

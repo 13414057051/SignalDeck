@@ -1,0 +1,35 @@
+node_modules/
+dist/
+admin/dist/
+*.tsbuildinfo
+
+# Runtime data
+server/data/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+logs/
+deploy/.runtime/
+deploy/system.json
+
+# Local configuration and secrets
+.env
+auto.key
+auto.crt
+*.pem
+
+# Local media binaries (download from upstream releases)
+tools/mediamtx/*.exe
+tools/mediamtx/*.dll
+
+# Screenshots containing real deployments / customer content
+docs/images/
+docs/private-images/
+
+# Tooling and OS
+.DS_Store
+.gradle/
+local.properties
+build/
+*.iml
+.idea/

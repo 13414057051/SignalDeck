@@ -1,0 +1,53 @@
+###############################################
+# Multi Screen Control - MediaMTX baseline
+# Adjust addresses/firewall before production.
+###############################################
+
+logLevel: info
+logDestinations: [stdout]
+
+api: true
+apiAddress: 127.0.0.1:9997
+metrics: false
+metricsAddress: 127.0.0.1:9998
+
+rtsp: true
+rtspAddress: :8554
+
+rtmp: true
+rtmpAddress: :1935
+
+hls: true
+hlsAddress: :8888
+hlsVariant: lowLatency
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+
+webrtc: true
+webrtcAddress: :8889
+webrtcAllowOrigins: ["*"]
+
+srt: true
+srtAddress: :8890
+
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+  # Local-only API account used by the control service / diagnostics.
+  - user: msc-api
+    pass: change-this-api-password
+    ips: [127.0.0.1]
+    permissions:
+      - action: api
+
+pathDefaults:
+  source: publisher
+
+paths:
+  all_others:

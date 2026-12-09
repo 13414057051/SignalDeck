@@ -1,0 +1,20 @@
+{
+  "mediaMtxExe": "C:\\tools\\mediamtx\\mediamtx.exe",
+  "mediaMtxConfig": "deploy\\mediamtx\\mediamtx.yml",
+  "controlCommand": "node",
+  "controlArgs": ["server\\dist\\index.js"],
+  "obsInstances": [
+    {
+      "name": "screen1",
+      "exe": "C:\\OBS-Portable-1\\obs64.exe",
+      "workingDirectory": "C:\\OBS-Portable-1\\bin\\64bit",
+      "args": ["--portable", "--startstreaming", "--remote-debugging-port=9331", "--remote-allow-origins=*"]
+    },
+    {
+      "name": "screen2",
+      "exe": "C:\\OBS-Portable-2\\obs64.exe",
+      "workingDirectory": "C:\\OBS-Portable-2\\bin\\64bit",
+      "args": ["--portable", "--startstreaming", "--remote-debugging-port=9332", "--remote-allow-origins=*"]
+    }
+  ]
+}

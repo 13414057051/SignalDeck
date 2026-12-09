@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">多屏电视终端 2</string>
+    <string name="default_device_id">TV-02</string>
+    <string name="default_device_token">tv-2-token</string>
+</resources>

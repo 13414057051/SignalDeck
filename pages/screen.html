@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Content</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050a14;
+        --panel: rgba(13, 25, 45, 0.82);
+        --line: rgba(73, 132, 219, 0.24);
+        --cyan: #22d3ee;
+        --blue: #4f8cff;
+        --text: #e8f1ff;
+        --muted: #7f95b5;
+      }
+
+      * {
+        box-sizing: border-box;
+        cursor: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 25% 10%, rgba(43, 112, 255, 0.22), transparent 38%),
+          radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.1), transparent 40%),
+          #050a14;
+      }
+
+      .stage {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        padding: 3.2vh 3.4vw;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stage::before {
+        content: "";
+        position: absolute;
+        inset: 1.6vh 1.6vw;
+        border: 1px solid rgba(66, 137, 255, 0.18);
+        border-radius: 22px;
+        background-image: linear-gradient(rgba(79, 140, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(79, 140, 255, 0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+      }
+
+      .top {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        color: var(--cyan);
+        font-size: 1.2vh;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 1vh 0 0;
+        font-size: clamp(24px, 3vw, 46px);
+        letter-spacing: -0.04em;
+        font-weight: 620;
+      }
+
+      .sub {
+        margin-top: 1vh;
+        color: var(--muted);
+        font-size: 1.5vh;
+        line-height: 1.7;
+        max-width: 58vw;
+      }
+
+      .connection {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 1.3vh 1.4vw;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(8, 17, 31, 0.72);
+        font-size: 1.4vh;
+        white-space: nowrap;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f2b84b;
+        box-shadow: 0 0 12px rgba(242, 184, 75, 0.5);
+      }
+
+      .dot.ok {
+        background: #35c78a;
+        box-shadow: 0 0 12px rgba(53, 199, 138, 0.7);
+      }
+
+      .grid {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        min-height: 0;
+        margin-top: 2.4vh;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr 0.9fr;
+        grid-template-rows: 1.1fr 0.9fr;
+        gap: 1.4vw;
+      }
+
+      .panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(16, 31, 56, 0.86), rgba(7, 15, 28, 0.82));
+        padding: 2vh 1.6vw;
+      }
+
+      .panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 20%, rgba(80, 149, 255, 0.08), transparent 70%);
+        transform: translateX(-100%);
+        animation: sweep 7s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes sweep {
+        to {
+          transform: translateX(100%);
+        }
+      }
+
+      .panel-label {
+        color: var(--muted);
+        font-size: 1.2vh;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .big-number {
+        margin-top: 1.2vh;
+        font-size: clamp(34px, 5.4vw, 74px);
+        line-height: 1;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(135deg, #fff, #75b7ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .metric-row {
+        display: flex;
+        gap: 1.2vw;
+        margin-top: 2vh;
+        flex-wrap: wrap;
+      }
+
+      .metric {
+        padding: 1.2vh 1.2vw;
+        border: 1px solid rgba(73, 132, 219, 0.18);
+        border-radius: 12px;
+        background: rgba(5, 12, 24, 0.55);
+        min-width: 7vw;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 2vh;
+        font-weight: 600;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 1.1vh;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 2.4vh 1.8vw 2vh;
+        perspective: 900px;
+      }
+
+      .ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 62%;
+        aspect-ratio: 1;
+        border: 1px solid rgba(65, 157, 255, 0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%) rotateX(66deg);
+        box-shadow: 0 0 50px rgba(34, 146, 255, 0.1) inset;
+        animation: spin 18s linear infinite;
+      }
+
+      .ring::before,
+      .ring::after {
+        content: "";
+        position: absolute;
+        border: 1px dashed rgba(61, 228, 216, 0.26);
+        border-radius: 50%;
+      }
+
+      .ring::before {
+        inset: 16%;
+      }
+
+      .ring::after {
+        inset: 32%;
+      }
+
+      @keyframes spin {
+        to {
+          transform: translate(-50%, -50%) rotateX(66deg) rotateZ(360deg);
+        }
+      }
+
+      .core {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 14%;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border-radius: 18px;
+        background: linear-gradient(145deg, #40c9ff, #2d59ff);
+        box-shadow: 0 0 60px rgba(56, 161, 255, 0.6);
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          transform: translate(-50%, -50%) scale(1.12);
+          box-shadow: 0 0 90px rgba(56, 161, 255, 0.85);
+        }
+      }
+
+      .touch-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1vh;
+        position: absolute;
+        left: 1.6vw;
+        right: 1.6vw;
+        bottom: 2vh;
+      }
+
+      .touch-button {
+        appearance: none;
+        border: 1px solid rgba(82, 154, 255, 0.34);
+        border-radius: 12px;
+        background: rgba(16, 44, 81, 0.72);
+        color: #dcecff;
+        padding: 1.3vh 1vw;
+        font-size: 1.4vh;
+        font-family: inherit;
+        text-align: left;
+        transition: 120ms ease;
+      }
+
+      .touch-button:active,
+      .touch-button.active {
+        background: rgba(49, 125, 255, 0.5);
+        transform: scale(0.98);
+      }
+
+      .log {
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 1.15vh;
+        color: #8db4e6;
+        line-height: 1.7;
+        overflow: hidden;
+      }
+
+      .log div {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .timer {
+        font-variant-numeric: tabular-nums;
+        font-size: 2.1vh;
+        color: #7fe7f7;
+        margin-top: 1.6vh;
+        font-family: "Cascadia Code", Consolas, monospace;
+      }
+
+      .ripple {
+        position: fixed;
+        z-index: 99;
+        width: 46px;
+        height: 46px;
+        margin: -23px 0 0 -23px;
+        border: 2px solid rgba(90, 222, 255, 0.9);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: ripple 520ms ease-out forwards;
+      }
+
+      @keyframes ripple {
+        from {
+          opacity: 1;
+          transform: scale(0.2);
+        }
+        to {
+          opacity: 0;
+          transform: scale(2.2);
+        }
+      }
+
+      @media (max-aspect-ratio: 4/3) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 1.2fr 0.8fr 0.8fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <header class="top">
+        <div>
+          <div class="eyebrow">Multi Screen Control / Live Content</div>
+          <h1 id="screen-name">画面测试页</h1>
+          <div class="sub">
+            这是送往 OBS Browser Source 的内容页面。平板触控通过 WebSocket 到达这里，页面处理后重新渲染，
+            OBS 再把更新后的画面编码推流。
+          </div>
+        </div>
+        <div class="connection">
+          <span class="dot" id="connection-dot"></span>
+          <span id="connection-text">连接中</span>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-label">当前画面</div>
+          <div class="big-number" id="screen-id">screen-1</div>
+          <div class="metric-row">
+            <div class="metric"><strong id="touch-count">0</strong><span>触控次数</span></div>
+            <div class="metric"><strong id="last-x">-</strong><span>最近 X</span></div>
+            <div class="metric"><strong id="last-y">-</strong><span>最近 Y</span></div>
+          </div>
+          <div class="timer" id="clock">--:--:--.---</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-label">3D 场景占位</div>
+          <div class="scene">
+            <div class="ring"></div>
+            <div class="core"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-label">触控目标</div>
+          <div class="touch-buttons">
+            <button class="touch-button" data-touch-target data-label="启动场景">
+              启动场景<br /><small>START SCENE</small>
+            </button>
+            <button class="touch-button" data-touch-target data-label="切换视角">
+              切换视角<br /><small>CAMERA</small>
+            </button>
+            <button class="touch-button" data-touch-target data-label="放大">
+              放大<br /><small>ZOOM IN</small>
+            </button>
+            <button class="touch-button" data-touch-target data-label="复位">
+              复位<br /><small>RESET</small>
+            </button>
+          </div>
+        </article>
+
+        <article class="panel" style="grid-column: span 2">
+          <div class="panel-label">事件日志</div>
+          <div class="log" id="event-log">
+            <div>等待触控事件…</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const screenId = params.get("screenId") || "screen-test";
+        const token = params.get("token") || "";
+        const label = params.get("name") || screenId;
+        document.getElementById("screen-id").textContent = screenId;
+        document.getElementById("screen-name").textContent = label;
+        document.title = `${label} · ${screenId}`;
+
+        const dot = document.getElementById("connection-dot");
+        const connectionText = document.getElementById("connection-text");
+        const log = document.getElementById("event-log");
+        const touchCount = document.getElementById("touch-count");
+        const lastX = document.getElementById("last-x");
+        const lastY = document.getElementById("last-y");
+        let count = 0;
+        let socket = null;
+        let reconnectTimer = null;
+        let pingTimer = null;
+
+        function printLog(text) {
+          const row = document.createElement("div");
+          row.textContent = `${new Date().toLocaleTimeString("zh-CN", { hour12: false })}  ${text}`;
+          log.prepend(row);
+          while (log.children.length > 8) log.lastElementChild.remove();
+        }
+
+        function setConnected(connected) {
+          dot.classList.toggle("ok", connected);
+          connectionText.textContent = connected ? "触控通道已连接" : "触控通道离线";
+        }
+
+        function connect() {
+          const protocol = location.protocol === "https:" ? "wss" : "ws";
+          const url = `${protocol}://${location.host}/ws/content?screenId=${encodeURIComponent(screenId)}&token=${encodeURIComponent(token)}`;
+          socket = new WebSocket(url);
+          socket.addEventListener("open", () => {
+            setConnected(true);
+            printLog("WebSocket connected");
+            window.clearInterval(pingTimer);
+            pingTimer = window.setInterval(() => {
+              if (socket?.readyState === WebSocket.OPEN) socket.send('{"type":"ping"}');
+            }, 15000);
+          });
+          socket.addEventListener("close", () => {
+            setConnected(false);
+            window.clearInterval(pingTimer);
+            window.clearTimeout(reconnectTimer);
+            reconnectTimer = window.setTimeout(connect, 2000);
+          });
+          socket.addEventListener("error", () => setConnected(false));
+          socket.addEventListener("message", (message) => {
+            try {
+              const event = JSON.parse(message.data);
+              if (event.type === "touch") handleTouch(event);
+            } catch (error) {
+              printLog(`消息解析失败: ${error.message}`);
+            }
+          });
+        }
+
+        function flashTarget(element) {
+          if (!element) return;
+          element.classList.add("active");
+          window.setTimeout(() => element.classList.remove("active"), 160);
+        }
+
+        function ripple(x, y) {
+          const node = document.createElement("span");
+          node.className = "ripple";
+          node.style.left = `${x}px`;
+          node.style.top = `${y}px`;
+          document.body.appendChild(node);
+          window.setTimeout(() => node.remove(), 560);
+        }
+
+        function handleTouch(event) {
+          const x = Math.min(1, Math.max(0, Number(event.x)));
+          const y = Math.min(1, Math.max(0, Number(event.y)));
+          const pageX = x * window.innerWidth;
+          const pageY = y * window.innerHeight;
+          const target = document.elementFromPoint(pageX, pageY);
+          const touchTarget = target?.closest("[data-touch-target]");
+
+          if (event.action === "down") {
+            count += 1;
+            touchCount.textContent = String(count);
+            lastX.textContent = x.toFixed(3);
+            lastY.textContent = y.toFixed(3);
+            ripple(pageX, pageY);
+            flashTarget(touchTarget);
+            printLog(
+              `touch#${event.eventId.slice(0, 8)} (${x.toFixed(4)}, ${y.toFixed(4)}) → ${touchTarget?.dataset.label || target?.tagName || "empty"}`,
+            );
+            window.__lastTouch = { ...event, pageX, pageY, hit: touchTarget?.dataset.label || null };
+          }
+
+          if (touchTarget && (event.action === "down" || event.action === "up")) {
+            const pointerEvent = new PointerEvent(
+              event.action === "down" ? "pointerdown" : "pointerup",
+              {
+                bubbles: true,
+                cancelable: true,
+                clientX: pageX,
+                clientY: pageY,
+                pointerId: event.pointerId || 1,
+                pointerType: "touch",
+                isPrimary: true,
+              },
+            );
+            touchTarget.dispatchEvent(pointerEvent);
+            if (event.action === "up") {
+              touchTarget.dispatchEvent(
+                new MouseEvent("click", {
+                  bubbles: true,
+                  cancelable: true,
+                  clientX: pageX,
+                  clientY: pageY,
+                }),
+              );
+            }
+          }
+        }
+
+        document.querySelectorAll("[data-touch-target]").forEach((button) => {
+          button.addEventListener("click", () => {
+            printLog(`本地点击: ${button.dataset.label}`);
+          });
+        });
+
+        function tick() {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          const ms = String(now.getMilliseconds()).padStart(3, "0");
+          document.getElementById("clock").textContent = `${hh}:${mm}:${ss}.${ms}`;
+          window.__screenClock = now.getTime();
+          requestAnimationFrame(tick);
+        }
+
+        connect();
+        tick();
+      })();
+    </script>
+  </body>
+</html>
